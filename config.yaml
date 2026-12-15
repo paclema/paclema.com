@@ -54,6 +54,12 @@ markup:
       footnote: true
       table: true
       taskList: true
+      # LaTeX math: Hextra >= v0.10 renders it at build time and needs Hugo to detect the expressions
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ["$$", "$$"]]
+          inline: [['\(', '\)']]
     renderer:
       unsafe: true
   extensions:
@@ -92,6 +98,8 @@ params:
   navbar:
     displayTitle: true
     displayLogo: false
+    # Same width as the page (Hextra >= v0.10 defaults the navbar to normal)
+    width: wide
 
 privacy:
   instagram:

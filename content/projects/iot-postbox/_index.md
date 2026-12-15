@@ -69,8 +69,8 @@ Built on the [WebConfigServer](https://github.com/paclema/WebConfigServer) ecosy
 Purpose-built PCBs with integrated battery management, charging systems, and optimized power consumption. Available in two generations:
 
 {{< cards cols="2" >}}
-{{< card link="./v1.x" title="IoT-PostBox v1.x (ESP32-S2)" icon="chip" tag="Current" tagType="info">}} 
-{{< card link="./v0.x" title="IoT-PostBox v0.x (ESP8266)" icon="chip" tag="Legacy" tagType="warning">}} 
+{{< card link="./v1.x" title="IoT-PostBox v1.x (ESP32-S2)" icon="chip" tag="Current" tagColor="info">}} 
+{{< card link="./v0.x" title="IoT-PostBox v0.x (ESP8266)" icon="chip" tag="Legacy" tagColor="warning">}} 
 {{< /cards >}}
 
 **🔌 Easy Integration**   
