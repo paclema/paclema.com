@@ -58,8 +58,8 @@ A compact USB-C to UART bridge board based on the Silicon Labs CP2102N chip and 
 
 ## Technical Documentation
 
-{{< tabs items="Schematic,PCB Top,PCB Bottom,All Layers" >}}
-{{< tab >}}
+{{< tabs >}}
+{{< tab name="Schematic" >}}
 <iframe src="/projects/usbtouart/USBtoUART_sch.pdf#navpanes=0" 
         width="100%" 
         height="600px" 
@@ -67,7 +67,7 @@ A compact USB-C to UART bridge board based on the Silicon Labs CP2102N chip and 
 </iframe>
 {{< /tab >}}
 
-{{< tab >}}
+{{< tab name="PCB Top" >}}
 <iframe src="/projects/usbtouart/USBtoUART_brd_top.pdf#navpanes=0" 
         width="100%" 
         height="600px" 
@@ -75,7 +75,7 @@ A compact USB-C to UART bridge board based on the Silicon Labs CP2102N chip and 
 </iframe>
 {{< /tab >}}
 
-{{< tab >}}
+{{< tab name="PCB Bottom" >}}
 <iframe src="/projects/usbtouart/USBtoUART_brd_bottom.pdf#navpanes=0" 
         width="100%" 
         height="600px" 
@@ -83,7 +83,7 @@ A compact USB-C to UART bridge board based on the Silicon Labs CP2102N chip and 
 </iframe>
 {{< /tab >}}
 
-{{< tab >}}
+{{< tab name="All Layers" >}}
 <iframe src="/projects/usbtouart/USBtoUART_brd_layers.pdf#navpanes=0" 
         width="100%" 
         height="600px" 
