@@ -8,16 +8,16 @@ The development server (`hugo server`) renders the site live from the source cod
 
 ### With Hugo installed
 
-To install Hugo, follow the instructions on the [Hugo installation page](https://gohugo.io/getting-started/installing/).
+It needs Hugo extended, Go and Git installed (Go and Git are required to download the Hextra theme as a Hugo module). To install Hugo, follow the instructions on the [Hugo installation page](https://gohugo.io/getting-started/installing/).
 
 Run hugo server with:
 ```bash
 hugo server --buildDrafts --bind "0.0.0.0" --disableFastRender
 ```
 
-### With Docker compose
+### With Docker compose (recommended)
 
-No Hugo installation is needed: the [docker-compose.yml](docker-compose.yml) runs `hugo server -D` in a container over this repo folder, on port `1313`:
+This is the default and easiest way to run the development server, since it only needs Docker. The [docker-compose.yml](docker-compose.yml) runs `hugo server -D` in a container over this repo folder, on port `1313`:
 ```bash
 docker compose up -d
 ```
