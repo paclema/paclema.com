@@ -1,30 +1,23 @@
 ### paclema.com
-This repository contains the source code for my personal website. 
-It is built using [Hugo](https://gohugo.io/) and is hosted on GitHub Pages.
+This repository contains the source code for my personal website [paclema.com](https://paclema.com).
+It is built using [Hugo](https://gohugo.io/) with the [Hextra](https://imfing.github.io/hextra/) theme as a Hugo module.
 
-To install Hugo, follow the instructions on the [Hugo installation page](https://gohugo.io/getting-started/installing/).
+## Development server
 
-Run hugo server with: 
+The development server (`hugo server`) renders the site live from the source code: every saved change is visible right away, drafts included.
+
+### With Hugo installed
+
+It needs Hugo extended, Go and Git installed (Go and Git are required to download the Hextra theme as a Hugo module). To install Hugo, follow the instructions on the [Hugo installation page](https://gohugo.io/getting-started/installing/).
+
+Run hugo server with:
 ```bash
 hugo server --buildDrafts --bind "0.0.0.0" --disableFastRender
 ```
 
-## Setting up with Docker compose within my HomeLab stacks
+### With Docker compose (recommended)
 
-Initially, I added this repository as a submodule to my stacks repository under the `services` folder with the command:
-
-```bash
-git submodule add https://github.com/paclema/paclema.com.git services/paclemaweb
-git submodule update --init --recursive
-```
-
-Under my stacks repo, I create a new folder `paclema.com` adding the [docker-compose.yml](docker-compose.yml). Note here that it must be changed the volumen path to fit where the submodule source code is located, in that case under the `services/paclemaweb` folder.
-
-I encountered some issues with the submodule, so I decided to use the source code as an external repository instead. The problem was that HUgo website could not recognice properly the git info when the repository was added as a submodule, so I had to remove the submodule and use the source code as an external repository. You can find the steps to do that in the [readme](readme.md) file of the `paclemaweb` stack.
-
-
-## Run the stack with Docker Compose:
-Run the following commands to set up the stack:
+This is the default and easiest way to run the development server, since it only needs Docker. The [docker-compose.yml](docker-compose.yml) runs `hugo server -D` in a container over this repo folder, on port `1313`:
 ```bash
 docker compose up -d
 ```
@@ -46,6 +39,71 @@ To access the container log, you can run:
 ```bash
 docker compose logs -f server
 ```
+
+## Production Docker image
+
+On every push to the `production` branch, the GitHub Actions workflow [production-image.yml](.github/workflows/production-image.yml) builds the [Dockerfile](Dockerfile) and publishes the image to GitHub Container Registry:
+
+* `ghcr.io/paclema/paclema.com:production`: always the latest production build.
+* `ghcr.io/paclema/paclema.com:sha-<commit>`: one tag per build, to roll back to a previous version.
+
+The Dockerfile has two stages:
+1. Hugo renders the site into static files (`hugo --minify --gc`, without drafts). The `.git` folder is copied too, because `enableGitInfo` reads the git history to get the "last updated" date of every page. For that reason the workflow checks out the full history (`fetch-depth: 0`).
+2. nginx serves those files with [docker/nginx.conf](docker/nginx.conf). The final image only has the generated website, not the source code.
+
+The workflow can also be started by hand from the *Actions* tab of the repo (*Production image → Run workflow*).
+
+### Run the image
+
+```bash
+docker run -d --name paclema.com --restart unless-stopped -p 8080:80 ghcr.io/paclema/paclema.com:production
+```
+
+Or with docker compose:
+```yaml
+services:
+  server:
+    image: ghcr.io/paclema/paclema.com:production
+    container_name: paclema.com
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+```
+
+The image only serves plain HTTP: HTTPS is expected to be handled by a reverse proxy in front of it.
+
+### Build and test the image locally
+
+```bash
+docker build -t paclema.com:local .
+docker run --rm -p 8080:80 paclema.com:local
+```
+And open `http://localhost:8080`.
+
+## Publish a new version
+
+1. Work on `development` and push it.
+2. When it is ready, merge `development` into `master`:
+   ```bash
+   git checkout master
+   git pull
+   git merge development
+   git push origin master
+   ```
+3. Publish `master` to `production`. Both branches always point to the same commit:
+   ```bash
+   git push origin master:production
+   ```
+   If git rejects the push, `production` has commits that are not in `master`: check them before doing anything else, do not force the push.
+4. Wait for the *Production image* workflow to finish (*Actions* tab) and update the running container to the new image, from the folder of its docker compose:
+   ```bash
+   docker compose pull
+   docker compose up -d
+   ```
+5. Go back to `development`:
+   ```bash
+   git checkout development
+   ```
 
 ## Other useful information:
 
@@ -106,3 +164,13 @@ After configuring the modules, update them all with:
 hugo mod get -u
 ```
 
+### Configure Text Fonts:
+It needs to be created a custom CSS file in `assets/css/custom.css` to import the fonts and configure them with:
+
+```css
+.content {
+  font-family: "Times New Roman", Times, serif;
+}
+```
+
+More info in the [Hextra Advanced Customization Documentation](https://imfing.github.io/hextra/docs/advanced/customization/).

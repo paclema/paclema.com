@@ -31,5 +31,3 @@ You can find a selection of my open source projects, libraries, and experiments 
 {{< card link="/projects/iot-postbox" title="IoT-PostBox" subtitle="Remote LoRaWAN Mail Notifier" image="/projects/iot-postbox/v1.x/_DSC4963.jpg" >}}
 {{< card link="/projects/iot-co2tracker" title="IoT-CO2Tracker" subtitle="Portable Air Quality Tracker" image="/projects/iot-co2tracker/_DSC5898_reduced.PNG" >}}
 {{< /cards >}}
-
-
