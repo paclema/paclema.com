@@ -3,3 +3,32 @@
     margin-left: auto;
     margin-right: auto;
 }
+
+/* Copyright and version line of the footer (layouts/_partials/custom/footer.html).
+   Hextra renders the custom footer above its "Powered by" section: show it below,
+   in the place of Hextra's own copyright (1.5rem below "Powered by"). */
+.hextra-footer {
+    display: flex;
+    flex-direction: column;
+}
+.hextra-footer > * {
+    width: 100%;
+}
+.hextra-custom-footer {
+    order: 1;
+}
+.site-copyright {
+    margin-top: -1.5rem;
+    padding-bottom: 3rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+}
+.site-copyright a {
+    text-decoration: underline;
+}
+@media (min-width: 640px) {
+    .site-copyright {
+        text-align: left;
+    }
+}

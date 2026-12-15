@@ -11,6 +11,17 @@ module:
 # Parse Git commit
 enableGitInfo: true
 
+# /version.json with the version of the site (layouts/home.version.json)
+outputFormats:
+  version:
+    mediaType: application/json
+    baseName: version
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [html, rss, version]
+
 menu:
   main:
     - name: Projects
@@ -76,7 +87,8 @@ params:
     displayToggle: true
   footer:
     enable: true
-    displayCopyright: true
+    # Disabled: the copyright is shown next to the version by layouts/_partials/custom/footer.html
+    displayCopyright: false
     displayPoweredBy: true
     width: normal
     customText: "© 2026 paclema.com"
@@ -95,6 +107,10 @@ params:
       enable: true
       # hover | always
       display: hover
+  # Version shown in the footer and in /version.json (layouts/_partials/version.html)
+  version:
+    repo: https://github.com/paclema/paclema.com
+    image: ghcr.io/paclema/paclema.com
   navbar:
     displayTitle: true
     displayLogo: false

@@ -1,0 +1,15 @@
+{{- /*
+  Hextra hook to add content to the footer: shows the copyright and the version of
+  the site in the same line. Hextra's own copyright is disabled in config.yaml
+  (params.footer.displayCopyright: false) and assets/css/custom.css places this
+  line where Hextra's copyright was (.site-copyright).
+*/ -}}
+{{- $version := partial "version.html" .context -}}
+<div class="site-copyright">
+  {{- T "copyright" | markdownify -}}
+  {{- with $version.shortCommit -}}
+    {{- if hugo.IsProduction }} · Version <a href="{{ $version.commitUrl }}" target="_blank" rel="noopener noreferrer">{{ . }}</a> · {{ substr $version.buildDate 0 10 }}
+    {{- else }} · {{ title hugo.Environment }} · based on <a href="{{ $version.commitUrl }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+    {{- end -}}
+  {{- end -}}
+</div>

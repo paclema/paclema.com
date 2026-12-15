@@ -1,0 +1,2 @@
+{{- /* /version.json: version of the site (see layouts/_partials/version.html) */ -}}
+{{- partial "version.html" . | jsonify (dict "indent" "  ") -}}

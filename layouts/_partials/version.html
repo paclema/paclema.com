@@ -1,0 +1,57 @@
+{{- /*
+  Returns the version of the site: the git commit it was built from.
+  Used by the footer (custom/footer.html) and by /version.json (home.version.json).
+
+  - Production (Docker image): the Dockerfile passes the commit and the build date
+    as the HUGO_PARAMS_BUILDCOMMIT and HUGO_PARAMS_BUILDDATE environment variables.
+  - Development (hugo server): the commit is read from the .git folder of the repo.
+    It is the commit the working copy is based on: uncommitted changes are also shown.
+*/ -}}
+{{- $commit := site.Params.buildcommit | default "" -}}
+{{- $buildDate := site.Params.builddate | default "" -}}
+
+{{- if and (not $commit) (fileExists ".git/HEAD") -}}
+  {{- $head := os.ReadFile ".git/HEAD" | strings.TrimSpace -}}
+  {{- if strings.HasPrefix $head "ref: " -}}
+    {{- $ref := strings.TrimPrefix "ref: " $head -}}
+    {{- $refFile := printf ".git/%s" $ref -}}
+    {{- if fileExists $refFile -}}
+      {{- $commit = os.ReadFile $refFile | strings.TrimSpace -}}
+    {{- else if fileExists ".git/packed-refs" -}}
+      {{- /* The ref can be packed by git gc */ -}}
+      {{- with findRESubmatch (printf `(?m)^([0-9a-f]{40}) %s$` $ref) (os.ReadFile ".git/packed-refs") 1 -}}
+        {{- $commit = index (index . 0) 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- /* Detached HEAD: it contains the commit itself */ -}}
+    {{- $commit = $head -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $shortCommit := "" -}}
+{{- $commitURL := "" -}}
+{{- $image := "" -}}
+{{- with $commit -}}
+  {{- $shortCommit = substr . 0 7 -}}
+  {{- $commitURL = printf "%s/commit/%s" site.Params.version.repo . -}}
+  {{- if hugo.IsProduction -}}
+    {{- $image = printf "%s:sha-%s" site.Params.version.image $shortCommit -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $hextra := "" -}}
+{{- range hugo.Deps -}}
+  {{- if eq .Path "github.com/imfing/hextra" }}{{ $hextra = .Version }}{{ end -}}
+{{- end -}}
+
+{{- return dict
+  "environment" hugo.Environment
+  "commit" $commit
+  "shortCommit" $shortCommit
+  "commitUrl" $commitURL
+  "image" $image
+  "buildDate" ($buildDate | default (now.UTC.Format "2006-01-02T15:04:05Z"))
+  "hugo" hugo.Version
+  "hextra" $hextra
+-}}
