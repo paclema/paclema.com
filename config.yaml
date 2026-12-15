@@ -73,7 +73,7 @@ params:
     displayCopyright: true
     displayPoweredBy: true
     width: normal
-    customText: "© 2025 paclema.com"
+    customText: "© 2026 paclema.com"
   # Display the last modification date
   displayUpdatedDate: true
   dateFormat: "January 2, 2006"
